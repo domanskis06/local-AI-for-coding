@@ -1,0 +1,22 @@
+Run first:  python report_buggy.py appointments.csv   -> KeyError: 'doctor'
+
+Paste into Ollama (code is already inside):
+
+```
+Fix this Python script. Error: KeyError: 'doctor'
+The column 'doctor' does not exist. Use the real column name from this header:
+ patient_name,phone,appointment_date,appointment_time,therapist,reason
+Reply with the fixed full script only.
+
+import csv, sys
+from collections import Counter
+
+with open(sys.argv[1], newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+counts = Counter(r["doctor"] for r in rows)
+for name, n in counts.items():
+    print(name, n)
+```
+
+Expected output: `Dr. Bianchi 5` / `Dr. Conti 3`

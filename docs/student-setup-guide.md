@@ -36,13 +36,30 @@ ollama pull llama3.2:3b
 ## Step 4 – Test it
 
 ```bash
-ollama run llama3.2:3b "Write a Python function that adds two numbers."
+ollama run llama3.2:3b
 ```
+
+Inside the chat, once (recommended for coding labs on laptops without a big GPU):
+
+```text
+/set parameter num_ctx 8192
+```
+
+Then try:
+
+```text
+Write a Python function that adds two numbers.
+```
+
 You should see an answer appear. It may be slow on weak laptops – that's OK.
+
+**Context tip:** Ollama often defaults to ~4096 tokens on machines without much VRAM (even if the model “supports” 128k). Before each exercise, type `/clear` so old chat history does not eat the window. Keep prompts short; paste only the buggy file, not the solution.
 
 ## Step 5 – Get the lab files
 
 Either `git clone https://github.com/domanskis06/local-AI-for-coding.git` or on GitHub click **Code → Download ZIP**.
+
+You will work inside the `code/` folders (each example/exercise has its own folder with `prompt.md`).
 
 ## Step 6 – Install Python 3 (for the exercises)
 

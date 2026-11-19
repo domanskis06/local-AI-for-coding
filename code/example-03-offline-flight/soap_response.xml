@@ -1,0 +1,9 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <m:GetFlightResponse xmlns:m="http://example.com/flights">
+      <m:Flight>LH1234</m:Flight>
+      <m:Gate>B12</m:Gate>
+      <m:Status>Delayed</m:Status>
+    </m:GetFlightResponse>
+  </soap:Body>
+</soap:Envelope>

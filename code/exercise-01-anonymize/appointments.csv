@@ -1,0 +1,9 @@
+patient_name,phone,appointment_date,appointment_time,therapist,reason
+Marco Rossi,+39 331 000 1111,2026-12-14,09:00,Dr. Bianchi,lower back pain
+Elena Verdi,+39 331 000 2222,2026-12-14,10:30,Dr. Bianchi,knee rehabilitation
+Luca Neri,+39 331 000 3333,2026-12-15,09:30,Dr. Conti,shoulder stiffness
+Sofia Gallo,+39 331 000 4444,2026-12-16,16:00,Dr. Bianchi,neck pain
+Paolo Ferri,+39 331 000 5555,2026-12-17,11:15,Dr. Conti,ankle sprain
+Chiara Moretti,+39 331 000 6666,2026-12-18,14:45,Dr. Bianchi,post-surgery check
+Andrea Costa,+39 331 000 7777,2026-12-18,15:30,Dr. Conti,posture correction
+Giulia Romano,+39 331 000 8888,2026-12-21,08:45,Dr. Bianchi,hip mobility

@@ -1,0 +1,34 @@
+"""Exercise 2 solution.  Run: python translate_solution.py appointments.csv"""
+import csv, json, os, sys, urllib.request
+
+URL = "http://localhost:11434/api/chat"
+MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
+
+
+def build_reminder(row):
+    return (
+        f"Hello {row['patient_name']}, reminder with {row['therapist']} "
+        f"on {row['appointment_date']} at {row['appointment_time']}."
+    )
+
+
+def to_italian(text):
+    msg = "Translate to Italian. Keep names/times. Only the sentence:\n" + text
+    data = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": msg}], "stream": False}).encode()
+    req = urllib.request.Request(URL, data=data, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req) as resp:
+        return json.load(resp)["message"]["content"].strip()
+
+
+def main(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for row in rows[:3]:
+        print(to_italian(build_reminder(row)))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("Usage: python translate_solution.py appointments.csv")
+        sys.exit(1)
+    main(sys.argv[1])

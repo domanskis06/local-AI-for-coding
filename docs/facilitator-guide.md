@@ -1,67 +1,72 @@
 # Facilitator guide (Szymon & helpers)
 
-Not for students – contains solutions.
+Not for students. Live workflow + solutions.
 
-## 1. Solutions
+## Design
 
-### Exercise 1 – `reminder_buggy.py`
-Bug: `datetime.strptime(..., "%Y-%d-%m")` – day and month swapped. `2026-12-14` → month 14 → `ValueError`.
-Fix: `"%Y-%m-%d"`. Expected first line:
-`Hello Marco Rossi, this is a reminder of your appointment with Dr. Bianchi on 14/12/2026 at 09:00.`
+| Block | Folder | What | Course link |
+|---|---|---|---|
+| Example 1 | `code/example-01-generate-reminder/` | Complete stub → reminders file + therapist summary | prompting → code |
+| Example 2 | `code/example-02-llm-as-service/` | Day filter + Ollama Italian briefing | **compose local + HTTP service** |
+| Exercise 1 | `code/exercise-01-anonymize/` | Fix silent anonymizer bugs | privacy / verify output |
+| Exercise 2 | `code/exercise-02-compose-translate/` | Wire reminder → Ollama translate | **service composition** |
+| Final | `code/final-assignment/` | Name + today via Ollama; screenshot | deliverable |
 
-**Hint ladder** (give one step at a time):
-1. "Read the last line of the error message."
-2. "Which part of the date is the program complaining about?"
-3. "Compare the format string with `2026-12-14`."
+Model: `llama3.2:3b` (3.2B). Default Ollama context on weak VRAM ≈ 4k → `/set parameter num_ctx 8192` once, `/clear` every task.
 
-### Exercise 2a – validation
-Expected: phone matches digits/`+`/spaces (e.g. regex `^\+?[0-9 ]{7,15}$`), date input has `max` = today (HTML `max` attribute or JS check). Small models often validate only with `required`; push them: *"Also reject a date of birth in the future."*
+---
 
-### Exercise 2b – anonymizer
-```python
-import csv
-with open("appointments.csv", newline="", encoding="utf-8") as f:
-    rows = list(csv.DictReader(f))
-for i, r in enumerate(rows, 1):
-    r["patient_name"] = f"P{i:02d}"
-    r["phone"] = ""
-with open("appointments_anon.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=rows[0].keys())
-    w.writeheader(); w.writerows(rows)
+## Live workflow
+
+### Example 1 (~7–8 min)
+
+```bash
+cd code/example-01-generate-reminder
+python reminder_buggy.py appointments.csv
 ```
-Discussion: the same patient appearing twice would get two codes – how to fix? (dictionary name → code). Is removing names enough for GDPR? (No – the `reason` column can identify people.)
 
-### Exercise 3 alternatives
-- `booking_buggy.py`: key must be `(row["date"], row["time"], row["table"])`. Correct output: only `Laura Marino <-> Franco Bruno`. Currently 3 (false) conflicts.
-- `survey_average_buggy.py`: skip empty values. Correct: q1 = 4.20, q2 = 2.00, q3 = 3.80.
-- Interview excerpts – expected themes: long queues at 12:30, few vegetarian options, no menu/queue visibility. Persona e.g. "Time-pressed student with lectures at 13:00".
+Buggy: wrong date format, prints lines to terminal, no `reminders_out.txt`, no per-therapist counts.
 
-## 2. Quiz questions (with answers)
+Fill short `prompt.md` TODOs → paste into Ollama → copy script back → rerun.
+If output scrolls away: mouse wheel, or **Ctrl+Shift+Up** (Windows Terminal). Fallback: `reminder_solution.py`.
 
-1. What does an LLM do at each step? → predicts the next token.
-2. What does "7B" mean? → 7 billion parameters.
-3. Why does quantization matter? → fewer bits per parameter → less RAM, small quality loss.
-4. Roughly how much RAM does a 3B 4-bit model need? → ~2–3 GB.
-5. Name two advantages of local over cloud. → privacy, cost, offline.
-6. Name one disadvantage. → weaker quality, depends on your hardware.
-7. What is at `localhost:11434`? → the Ollama server (REST API).
-8. The code runs without errors. Is it correct? → not necessarily; test it.
-9. What is a hallucination? → confident but invented/wrong answer.
-10. Why can't the clinic use ChatGPT for patient data? → health data/GDPR, data would leave the clinic.
-11. How can a Python program use the model? → HTTP request to the Ollama API.
-12. What can you do if the model's answer is bad? → more context, smaller step, rephrase, different/larger model.
+Show: `reminders_out.txt` + `Total reminders` + counts per therapist.
 
-**True/False round (fast):** "A bigger model is always better for your laptop" (F) · "Local models need internet during use" (F) · "The model remembers our chat forever" (F – only within the context window) · "Quantization changes the number of parameters" (F – it changes bits per parameter).
+### Example 2 (~7–8 min) — same spirit as Exercise 2
 
-## 3. Ideas to vary the lab
-See [extras.md](extras.md#5-running-and-varying-the-exercises). Extra: **"Bug hunt relay"** – groups write a bug in a small script for the next group to fix with the LLM; **"Prompt golf"** – achieve the right output with the shortest prompt; **"Explain it to a child"** – ask the LLM to explain a concept at 3 levels.
+```bash
+cd code/example-02-llm-as-service
+python digest_buggy.py appointments.csv     # English bullets for 2026-12-14 only
+```
 
-## 4. Quality review (before the lab)
-Run every exercise prompt **10 times** with the lab model; note the pass rate and common failure modes. Review ≥20 sample answers (also in a second language, e.g. Go or Java for the mini assignment). Add a hint for each frequent failure. Record results in a table:
+Fill prompt TODOs → Ollama → fix to `print(italian_briefing(text))`.
 
-| Prompt | Model | Runs OK /10 | Typical failure | Hint added |
-|---|---|---|---|---|
-| | | | | |
+Show Italian briefing on projector. Revert buggy file after demo if needed.
 
-## 5. Feedback form (5 questions)
-1. Did you get the model running? 2. Which part was most useful? 3. Which part was confusing? 4. Would you use a local LLM again? 5. Pace: too slow / right / too fast?
+Key slide: `CSV → filter/build (local) → HTTP → Ollama → Italian digest`
+
+### Exercise 1
+
+Silent wrong CSV: all `P01`, phones kept.  
+Fix: `P{i:02d}` + `phone = ""`.
+
+### Exercise 2
+
+`to_italian` unused; prints English.  
+Fix: `print(to_italian(english))` for first 3 rows.
+
+### Final assignment
+
+1) Real name in `# AUTHOR:`  
+2) `print(ask_ollama(name, today))` instead of local print  
+3) Screenshot must show name + today's date + `Generated by local Ollama`
+
+---
+
+## Quiz (pick 5–6)
+
+1. What is at `localhost:11434`? → Ollama REST service  
+2. Why HTTP and not only `ollama run`? → other programs can compose it  
+3. Code runs — always correct? → no (Exercise 1)  
+4. Two steps in Example/Exercise 2? → local build + LLM service  
+5. Why local for clinic? → GDPR / health data  

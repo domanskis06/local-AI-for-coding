@@ -22,10 +22,12 @@
 | Clock | Must be at |
 |---|---|
 | 00:15 | theory started |
-| 00:50 | guided examples started |
-| 01:10 | exercises started |
-| 01:35 | mini assignment started |
-| 01:50 | wrap-up |
+| 00:50 | Example 1 started |
+| 00:58 | Example 2 started |
+| 01:10 | Exercise 1 started |
+| 01:18 | Exercise 2 started |
+| 01:28 | final assignment started |
+| 01:38 | wrap-up + collect Ollama screenshots |
 
 ## Troubleshooting
 | Symptom | Quick fix |
