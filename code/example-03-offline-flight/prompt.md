@@ -1,6 +1,8 @@
+# Example 3 - Offline (plane): SOAP to JSON
+
 Scenario: you are on a plane, no Wi-Fi, no Google, no Stack Overflow. An old SOAP (XML) service must become REST-style JSON.
 
-Run first:  python soap_to_json_buggy.py soap_response.xml
+Run first:  python buggy.py soap_response.xml
 -> AttributeError: 'NoneType' object has no attribute 'text'
 
 Paste into Ollama (everything is already inside):
@@ -9,7 +11,7 @@ Paste into Ollama (everything is already inside):
 Fix this Python script. It must print the XML values as JSON.
 Error: AttributeError: 'NoneType' object has no attribute 'text'
 Hint: the XML uses namespaces; find() needs a namespace dictionary.
-Keep print(json.dumps(data)) exactly as it is (one line, no indent). Reply with the full script only.
+Keep print(json.dumps(data)) exactly as it is (one line, no indent). Start your answer with the line "Here is your script:", then the full script in ONE code block, nothing else.
 
 XML:
 <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">

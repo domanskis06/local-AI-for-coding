@@ -1,10 +1,13 @@
+# Example 2 - Classified code (Go): explain it
+
 Scenario: first day as an intern at a bank. The code is classified, so no cloud AI.
 
 Paste into Ollama (code is already inside):
 
 ```
 I am new and don't know Go. Explain this code in max 5 short bullets.
-Then give ONE curl command that gets a 403 answer (use qty 100 and price 100, copy these numbers).
+Start your answer with the line "Here is your explanation:".
+Then give ONE curl command that gets a 403 answer. The JSON must contain exactly "qty":100 and "price":100.
 
 package main
 
