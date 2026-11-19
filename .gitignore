@@ -1,0 +1,5 @@
+
+# generated
+appointments_anon.csv
+__pycache__/
+*.pyc

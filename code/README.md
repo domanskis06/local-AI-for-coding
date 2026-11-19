@@ -1,6 +1,6 @@
 # Lab code
 
-Each folder: `*_buggy.*` / source = starting point, `*_solution.*` = fallback, `prompt.md` = copy-paste prompt, plus data.
+Each lesson folder: starting point (`*_buggy.*` / source), `prompt.md` (prompt to paste into Ollama) and data.
 
 | Folder | Role |
 |---|---|
@@ -10,3 +10,11 @@ Each folder: `*_buggy.*` / source = starting point, `*_solution.*` = fallback, `
 | `exercise-01-anonymize/` | Exercise 1 |
 | `exercise-02-compose-translate/` | Exercise 2 |
 | `final-assignment/` | Final assignment + screenshot |
+| `solutions/` | Fallbacks: working solution files and, for exercises, `prompt_filled.md` (prompt with TODOs filled, tested) |
+
+Run a solution from the lesson folder, e.g.:
+
+```
+cd ./exercise-01-anonymize
+python ../solutions/exercise-01-anonymize/anonymize_solution.py appointments.csv out.csv
+```

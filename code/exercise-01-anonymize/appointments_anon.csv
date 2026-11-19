@@ -1,9 +1,0 @@
-patient_name,phone,appointment_date,appointment_time,therapist,reason
-P01,+39 331 000 1111,2026-12-14,09:00,Dr. Bianchi,lower back pain
-P01,+39 331 000 2222,2026-12-14,10:30,Dr. Bianchi,knee rehabilitation
-P01,+39 331 000 3333,2026-12-15,09:30,Dr. Conti,shoulder stiffness
-P01,+39 331 000 4444,2026-12-16,16:00,Dr. Bianchi,neck pain
-P01,+39 331 000 5555,2026-12-17,11:15,Dr. Conti,ankle sprain
-P01,+39 331 000 6666,2026-12-18,14:45,Dr. Bianchi,post-surgery check
-P01,+39 331 000 7777,2026-12-18,15:30,Dr. Conti,posture correction
-P01,+39 331 000 8888,2026-12-21,08:45,Dr. Bianchi,hip mobility
