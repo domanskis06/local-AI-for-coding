@@ -10,4 +10,3 @@ Each folder: `*_buggy.*` / source = starting point, `*_solution.*` = fallback, `
 | `exercise-01-anonymize/` | Exercise 1 |
 | `exercise-02-compose-translate/` | Exercise 2 |
 | `final-assignment/` | Final assignment + screenshot |
-| `_optional/` | old examples and alternates |

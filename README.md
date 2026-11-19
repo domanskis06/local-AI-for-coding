@@ -1,108 +1,26 @@
 ﻿# Local Generative AI for Coding
 
-**Service Design and Engineering 2026 · University of Trento · Lab: 9 December 2026 · 2 hours · up to ~30 students on their own laptops**
+**Service Design and Engineering 2026 · University of Trento · Lab · 2 hours · ~30 students on their own laptops**
 
-Students install an LLM **on their own laptop** (via Ollama), use it as a free, private coding assistant, and learn what it can and cannot do. No subscriptions, no cloud, no code leaving the machine.
+Students run an open-weights coding model **on their own laptop** with [Ollama](https://ollama.com) and use it as a free, private coding assistant. Nothing leaves the machine: no subscription, no cloud. Ollama is a local web service (REST API on `http://localhost:11434`), so every laptop is its own service.
 
-**Core idea – "every laptop is the service":** Ollama is a local server with a REST API at `http://localhost:11434`. Students call it from code and **compose** a local processing step with that HTTP service.
+Class default model: `qwen2.5-coder:3b` (smaller or bigger model depending on the laptop, see [lab-setup](docs/lab-setup.md)).
 
-**Repo layout**
-- [`docs/`](docs/) – guides, theory, handout, facilitator notes
-- [`code/`](code/) – one folder per example / exercise / mini (`*_buggy.py`, `*_solution.py`, data, `prompt.md`)
+## Lab content
 
-**More files:** [theory](docs/theory-notes.md) · [setup](docs/student-setup-guide.md) · [exercise sheet](docs/exercise-sheet.md) · [facilitator](docs/facilitator-guide.md) · [prompt cheat sheet](docs/prompt-cheatsheet.md) · [runbook](docs/lab-day-runbook.md) · [resources](docs/resources.md) · [extras](docs/extras.md) · [optional API gateway](docs/optional-api-gateway.md)
-
----
-
-## 1. Roles (proposal)
-
-| Person | Role |
-|---|---|
-| **Giulia** | Slides, presents the theory, answers questions |
-| **Slava** | Environment & models: setup guide, model benchmark, offline pack |
-| **Jan** | Distribution & fallback: Win/macOS/Linux install, USB, optional gateway |
-| **Szymon** | Examples, exercises, handout, quiz, solutions |
-| **Afomia** | QA, timekeeper, resources, dry runs, feedback form |
-
-## 2. Technology stack
-
-| Layer | Choice |
-|---|---|
-| LLM runtime | **Ollama** (installer + built-in REST API) |
-| Interface | `ollama run` / desktop app |
-| Lab language | **Python 3** (stdlib only) |
-| Service angle | Ollama `POST /api/chat` on `localhost:11434`; compose with local CSV logic |
-| Distribution | native install; repo clone/ZIP; USB fallback |
-
-## 3. Hardware and models
-
-Needs: ≥10 GB free disk, Win10/11 / macOS 12+ / Linux. Internet only for pre-lab download.
-
-| Student laptop | Model | Experience |
+| Part | Folder | Idea |
 |---|---|---|
-| < 8 GB RAM | `gemma3:1b` / `qwen3:1.7b` | pairs if needed |
-| 8 GB, no GPU | `llama3.2:3b` | slow but OK |
-| 16 GB / Apple Silicon | `llama3.2:3b` (+ optional stronger) | decent |
-| NVIDIA GPU | optional 7–8B | fast |
+| Example 1 | `code/example-01-gdpr-clinic/` | Patient data (GDPR) cannot go to the cloud: fix a script with a local LLM |
+| Example 2 | `code/example-02-secret-code-go/` | Classified Go REST code: ask the LLM to explain it |
+| Example 3 | `code/example-03-offline-flight/` | No internet (plane): convert a SOAP/XML response to REST-style JSON |
+| Exercise 1 | `code/exercise-01-anonymize/` | Fix an anonymizer script |
+| Exercise 2 | `code/exercise-02-compose-translate/` | Compose a local script with the Ollama HTTP service |
+| Final assignment | `code/final-assignment/` | Screenshot of Ollama output |
 
-**Shared default:** `llama3.2:3b`.
+Each code folder: `*_buggy.*` (starting point), `*_solution.*` (fallback if the model fails), `prompt.md` (ready-to-paste prompt), data files.
 
-## 4. Lab timeline (120 min)
+## Docs
 
-| Time | Min | Block | Who |
-|---|---|---|---|
-| 0:00 | 5 | Hook scenario (clinic + GDPR) | Giulia |
-| 0:05 | 10 | Setup check | all |
-| 0:15 | 35 | Theory | Giulia |
-| 0:50 | 16 | **2 examples** (rich generate → Italian digest via Ollama) | Szymon |
-| 1:06 | 4 | Break | – |
-| 1:10 | 18 | **2 exercises** (anonymize → compose+translate) | Szymon + all |
-| 1:28 | 10 | **Final assignment** + Ollama screenshot | all |
-| 1:38 | 12 | Wrap-up, quiz, collect screenshots | Giulia |
-
-Live script: [`docs/facilitator-guide.md`](docs/facilitator-guide.md).
-
-## 5. Grounding theory
-
-Details: [`docs/theory-notes.md`](docs/theory-notes.md). Emphasize topic 4: **Ollama = local REST service**; chat terminal is only one client.
-
-## 6. Slide skeleton (~18 slides)
-
-Same structure as before; slide 13/16 must show `client → localhost:11434 → model` and Example 2 (Italian digest).
-
-## 7. Scenario, examples, exercises
-
-**Scenario:** Physiotherapy studio "Dott. Bianchi" (GDPR). One story end-to-end.
-
-| Block | Folder | Task | Done when |
-|---|---|---|---|
-| Example 1 | `code/example-01-generate-reminder/` | Complete stub → `reminders_out.txt` + therapist counts | file + summary print |
-| Example 2 | `code/example-02-llm-as-service/` | Wire day-list → Ollama Italian briefing (`digest_*.py`) | Italian digest prints |
-| Exercise 1 | `code/exercise-01-anonymize/` | Fix anonymizer (all `P01` + phones kept) | `P01`… + empty phones |
-| Exercise 2 | `code/exercise-02-compose-translate/` | Wire reminder → Ollama Italian translate | 3 Italian lines |
-| Final | `code/final-assignment/` | AUTHOR name + call Ollama for completion line | screenshot of Ollama output |
-
-**Course link (light):** Example 2 + Exercise 2 **compose** local processing with the Ollama HTTP service. Stretch gateway: [`docs/optional-api-gateway.md`](docs/optional-api-gateway.md).
-
-**Folder contract:** `*_buggy.py`, `*_solution.py`, `prompt.md`, data when needed.
-
-## 8. Key risks
-
-See [`docs/extras.md`](docs/extras.md). Example 2 / Exercise 2 / Final need live Ollama (CPU = slow).
-
-## 9. Questions for the mentor
-
-1. Timing OK with richer Example 1–2?
-2. Pre-lab ~2 GB download OK?
-3. Screenshot of **Ollama terminal output** (name + today's date + `Generated by local Ollama`) OK as proof?
-
-## 10. Mentor checklist → where
-
-| Item | Section |
-|---|---|
-| Outline + timeline | §4 |
-| Slide skeleton | §6 |
-| Examples / exercises | §7 + `code/` |
-| Theory | §5 |
-| Materials | `docs/`, `code/` |
-| Tech / roles | §2, §1 |
+- [`docs/description.md`](docs/description.md) - short description of the lab
+- [`docs/lab-setup.md`](docs/lab-setup.md) - install Ollama and pick a model (do it before the lab)
+- [`docs/ollama-cheatsheet.md`](docs/ollama-cheatsheet.md) - handy Ollama commands

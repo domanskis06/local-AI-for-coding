@@ -6,7 +6,7 @@ Paste into Ollama (code is already inside):
 Fix this Python script. Error: KeyError: 'doctor'
 The column 'doctor' does not exist. Use the real column name from this header:
  patient_name,phone,appointment_date,appointment_time,therapist,reason
-Reply with the fixed full script only.
+Change only that word. Keep everything else. Reply with the full script only.
 
 import csv, sys
 from collections import Counter

@@ -8,7 +8,8 @@ Paste into Ollama (everything is already inside):
 ```
 Fix this Python script. It must print the XML values as JSON.
 Error: AttributeError: 'NoneType' object has no attribute 'text'
-Hint: the XML uses namespaces. Reply with the fixed full script only.
+Hint: the XML uses namespaces; find() needs a namespace dictionary.
+Keep print(json.dumps(data)) exactly as it is (one line, no indent). Reply with the full script only.
 
 XML:
 <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">

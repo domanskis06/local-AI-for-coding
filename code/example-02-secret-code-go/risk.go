@@ -21,7 +21,7 @@ func checkOrder(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "bad json", 400)
 		return
 	}
-	if float64(o.Qty)*o.Price > 1000 {
+	if float64(o.Qty)*o.Price > 100 {
 		http.Error(w, "limit exceeded", 403)
 		return
 	}

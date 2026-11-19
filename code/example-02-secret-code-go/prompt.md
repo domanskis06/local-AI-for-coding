@@ -4,7 +4,7 @@ Paste into Ollama (code is already inside):
 
 ```
 I am new and don't know Go. Explain this code in max 5 short bullets.
-Then give ONE curl command that gets a 403 answer.
+Then give ONE curl command that gets a 403 answer (use qty 100 and price 100, copy these numbers).
 
 package main
 
@@ -29,7 +29,7 @@ func checkOrder(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "bad json", 400)
 		return
 	}
-	if float64(o.Qty)*o.Price > 1000 {
+	if float64(o.Qty)*o.Price > 100 {
 		http.Error(w, "limit exceeded", 403)
 		return
 	}
@@ -42,6 +42,6 @@ func main() {
 }
 ```
 
-Good answer mentions: REST endpoint `/orders/check`, POST only (405), JSON body (400), limit 1,000 (403).
-Good curl: `curl -X POST localhost:8080/orders/check -d '{"symbol":"ABC","qty":100,"price":500}'`
-(Go is not required to be installed - this is only reading.)
+Good answer mentions: REST endpoint `/orders/check`, POST only (405), JSON body (400), limit 100 (403).
+Good curl: `curl -X POST localhost:8080/orders/check -d '{"symbol":"ABC","qty":100,"price":100}'`
+(Go is not required to be installed - we only read the code; the curl is not run.)
