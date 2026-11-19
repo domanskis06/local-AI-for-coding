@@ -2,7 +2,7 @@
 
 Scenario: you are on a plane, no Wi-Fi, no Google, no Stack Overflow. An old SOAP (XML) service must become REST-style JSON.
 
-Run first:  python buggy.py soap_response.xml
+Run first:  python flight_buggy.py soap_response.xml
 -> AttributeError: 'NoneType' object has no attribute 'text'
 
 Paste into Ollama (everything is already inside):
