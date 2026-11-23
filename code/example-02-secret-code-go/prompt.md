@@ -6,7 +6,7 @@ Paste into Ollama (code is already inside):
 
 ```
 I am new and don't know Go. Explain this code in max 5 short bullets.
-Start your answer with the line "Here is your explanation:".
+Start your answer with the line "Here is your explanation:". Name endpoints and HTTP status codes.
 Then give ONE curl command that gets a 403 answer. The JSON must contain exactly "qty":100 and "price":100.
 
 package main
