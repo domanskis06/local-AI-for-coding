@@ -1,4 +1,4 @@
-# Exercise 2: reminder → Ollama translate.  Run: python translate_buggy.py appointments.csv
+# Exercise 2: reminder -> Ollama translate.  Run: python translate_buggy.py appointments.csv
 import csv, json, os, sys, urllib.request
 
 URL = "http://localhost:11434/api/chat"
@@ -14,16 +14,8 @@ def build_reminder(row):
 
 def to_italian(text):
     msg = "Translate to Italian. Keep names/times. Only the sentence:\n" + text
-    data = json.dumps(
-        {
-            "model": MODEL,
-            "messages": [{"role": "user", "content": msg}],
-            "stream": False,
-        }
-    ).encode()
-    req = urllib.request.Request(
-        URL, data=data, headers={"Content-Type": "application/json"}
-    )
+    data = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": msg}], "stream": False}).encode()
+    req = urllib.request.Request(URL, data=data, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req) as resp:
         return json.load(resp)["message"]["content"].strip()
 
