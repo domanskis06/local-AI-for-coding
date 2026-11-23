@@ -3,3 +3,8 @@
 appointments_anon.csv
 __pycache__/
 *.pyc
+
+out.csv
+
+# dry-run helper scripts and logs (local only)
+.dryrun/

@@ -1,4 +1,4 @@
-"""Exercise 1: anonymize CSV.  Run: python anonymize_buggy.py appointments.csv appointments_anon.csv"""
+# Exercise 1: anonymize CSV.  Run: python anonymize_buggy.py appointments.csv appointments_anon.csv
 import csv, sys
 
 
