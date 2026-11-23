@@ -11,7 +11,7 @@ Observed bugs / errors:
 It prints English reminders, never translated. Expected Italian text from Ollama.
 
 Code:
-"""Exercise 2: reminder → Ollama translate.  Run: python translate_buggy.py appointments.csv"""
+# Exercise 2: reminder → Ollama translate.  Run: python translate_buggy.py appointments.csv
 import csv, json, os, sys, urllib.request
 
 URL = "http://localhost:11434/api/chat"

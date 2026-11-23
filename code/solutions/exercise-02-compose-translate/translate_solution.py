@@ -1,4 +1,4 @@
-"""Exercise 2 solution.  Run: python translate_solution.py appointments.csv"""
+# Exercise 2 solution.  Run: python translate_solution.py appointments.csv
 import csv, json, os, sys, urllib.request
 
 URL = "http://localhost:11434/api/chat"

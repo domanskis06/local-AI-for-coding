@@ -1,4 +1,4 @@
-"""Final assignment solution.  Run: python assignment_solution.py"""
+# Final assignment solution.  Run: python assignment_solution.py
 # AUTHOR: Alex Rossi
 import json, os, urllib.request
 from datetime import date

@@ -12,7 +12,7 @@ Observed bugs / errors:
 It prints a plain sentence without calling Ollama and AUTHOR is a placeholder. My name is Alex Rossi. Expected the sentence from Ollama with my name.
 
 Code:
-"""Final assignment.  Run: python assignment_buggy.py"""
+# Final assignment.  Run: python assignment_buggy.py
 # AUTHOR: Your FirstName LastName
 import json, os, urllib.request
 from datetime import date

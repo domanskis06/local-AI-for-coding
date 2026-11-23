@@ -1,4 +1,4 @@
-"""Exercise 1 solution.  Run: python anonymize_solution.py appointments.csv appointments_anon.csv"""
+# Exercise 1 solution.  Run: python anonymize_solution.py appointments.csv appointments_anon.csv
 import csv, sys
 
 
