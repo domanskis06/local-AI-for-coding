@@ -4,7 +4,7 @@ import json, os, urllib.request
 from datetime import date
 
 URL = "http://localhost:11434/api/chat"
-MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
+MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5-coder:3b")
 
 
 def read_author():

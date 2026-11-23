@@ -2,7 +2,7 @@
 import csv, json, os, sys, urllib.request
 
 URL = "http://localhost:11434/api/chat"
-MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
+MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5-coder:3b")
 
 
 def build_reminder(row):
