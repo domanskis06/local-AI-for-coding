@@ -12,7 +12,7 @@ Observed bugs / errors:
 Every row has patient_name P01 and phones are still filled. Expected P01, P02, P03... and empty phone.
 
 Code:
-"""Exercise 1: anonymize CSV.  Run: python anonymize_buggy.py appointments.csv appointments_anon.csv"""
+# Exercise 1: anonymize CSV.  Run: python anonymize_buggy.py appointments.csv appointments_anon.csv
 import csv, sys
 
 

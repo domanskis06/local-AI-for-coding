@@ -62,7 +62,7 @@ curl http://localhost:11434/api/chat -d '{
 Windows (PowerShell):
 
 ```powershell
-curl.exe http://localhost:11434/api/chat -d '{\"model\":\"qwen2.5-coder:3b\",\"stream\":false,\"messages\":[{\"role\":\"user\",\"content\":\"Say hi in Italian\"}]}'
+curl.exe --% http://localhost:11434/api/chat -d "{\"model\":\"qwen2.5-coder:3b\",\"stream\":false,\"messages\":[{\"role\":\"user\",\"content\":\"Say hi in Italian\"}]}"
 ```
 
 List models over HTTP: `curl http://localhost:11434/api/tags`
