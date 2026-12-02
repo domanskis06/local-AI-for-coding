@@ -1,13 +1,12 @@
-# Example 1 - Classified clinic code (Go): explain it
+﻿# Example 1 - Classified clinic code (Go): explain it
 
 Scenario: your first day at the clinic's IT team. This payment code contains the clinic's bank account (IBAN), VAT number and payment gateway key. It must never be pasted into a cloud AI, so we ask the local model.
 
 Paste into Ollama (code is already inside):
 
 ```
-I am new and don't know Go. Explain this code in max 5 short bullets.
+I am new and don't know Go. Explain this code in exactly 5 short bullets, one line each, about what the endpoint does (not about imports or syntax).
 Start your answer with the line "Here is your explanation:".
-Then give ONE curl command that gets a 403 answer. The JSON must contain exactly "amount":500.
 
 package main
 
@@ -49,5 +48,4 @@ func main() {
 ```
 
 Good answer mentions: REST endpoint `/refunds`, POST only (405), JSON body (400), amount over 100 needs manager approval (403), the IBAN is the clinic account.
-Good curl: `curl -X POST localhost:8080/refunds -d '{"patient":"P-1042","amount":500}'`
-(Go is not required to be installed - we only read the code; the curl is not run.)
+(Go is not required to be installed - we only read the code.)
