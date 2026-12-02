@@ -4,9 +4,9 @@ Each lesson folder: starting point (`*_buggy.*` / source), `prompt.md` (prompt t
 
 | Folder | Role |
 |---|---|
-| `example-01-gdpr-clinic/` | Example 1 - GDPR, patient data, fix a script |
-| `example-02-classified-code/` | Example 2 - classified clinic code (Go), explain it |
-| `example-03-offline-clinic/` | Example 3 - clinic offline, SOAP -> JSON |
+| `example-01-classified-code/` | Example 1 - classified clinic code (Go), explain it |
+| `example-02-gdpr-clinic/` | Example 2 - GDPR, patient data, fix a script |
+| `example-03-offline-clinic/` | Example 3 - clinic offline, write a quick script |
 | `exercise-01-anonymize/` | Exercise 1 |
 | `exercise-02-compose-translate/` | Exercise 2 |
 | `final-assignment/` | Final assignment + screenshot |

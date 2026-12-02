@@ -1,4 +1,4 @@
-# Example 1 - Patient data (GDPR): fix a script
+# Example 2 - Patient data (GDPR): fix a script
 
 Run first:  python report_buggy.py appointments.csv   -> KeyError: 'doctor'
 

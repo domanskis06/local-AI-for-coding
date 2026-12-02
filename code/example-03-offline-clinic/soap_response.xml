@@ -1,9 +1,0 @@
-<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
-  <soap:Body>
-    <m:GetAppointmentResponse xmlns:m="http://example.com/clinic">
-      <m:Patient>P-1042</m:Patient>
-      <m:Room>B12</m:Room>
-      <m:Status>Confirmed</m:Status>
-    </m:GetAppointmentResponse>
-  </soap:Body>
-</soap:Envelope>

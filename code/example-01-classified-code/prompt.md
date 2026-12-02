@@ -1,4 +1,4 @@
-# Example 2 - Classified clinic code (Go): explain it
+# Example 1 - Classified clinic code (Go): explain it
 
 Scenario: your first day at the clinic's IT team. This payment code contains the clinic's bank account (IBAN), VAT number and payment gateway key. It must never be pasted into a cloud AI, so we ask the local model.
 
