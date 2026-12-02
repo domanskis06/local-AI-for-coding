@@ -11,8 +11,8 @@ Class default model: `qwen2.5-coder:3b` (smaller or bigger model depending on th
 | Part | Folder | Idea |
 |---|---|---|
 | Example 1 | `code/example-01-gdpr-clinic/` | Patient data (GDPR) cannot go to the cloud: fix a script with a local LLM |
-| Example 2 | `code/example-02-secret-code-go/` | Classified Go REST code: ask the LLM to explain it |
-| Example 3 | `code/example-03-offline-flight/` | No internet (plane): convert a SOAP/XML response to REST-style JSON |
+| Example 2 | `code/example-02-classified-code/` | Classified clinic payment code (Go): ask the LLM to explain it |
+| Example 3 | `code/example-03-offline-clinic/` | Clinic Wi-Fi is down: convert a SOAP/XML response to REST-style JSON |
 | Exercise 1 | `code/exercise-01-anonymize/` | Fix an anonymizer script |
 | Exercise 2 | `code/exercise-02-compose-translate/` | Compose a local script with the Ollama HTTP service |
 | Final assignment | `code/final-assignment/` | Screenshot of Ollama output |

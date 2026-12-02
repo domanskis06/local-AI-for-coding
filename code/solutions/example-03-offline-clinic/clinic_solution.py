@@ -1,11 +1,11 @@
 import json, sys
 import xml.etree.ElementTree as ET
 
-NS = {"m": "http://example.com/flights"}
+NS = {"m": "http://example.com/clinic"}
 root = ET.parse(sys.argv[1]).getroot()
 data = {
-    "flight": root.find(".//m:Flight", NS).text,
-    "gate": root.find(".//m:Gate", NS).text,
+    "patient": root.find(".//m:Patient", NS).text,
+    "room": root.find(".//m:Room", NS).text,
     "status": root.find(".//m:Status", NS).text,
 }
 print(json.dumps(data))
