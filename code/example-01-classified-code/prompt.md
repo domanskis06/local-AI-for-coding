@@ -5,7 +5,7 @@ Scenario: your first day at the clinic's IT team. This payment code contains the
 Paste into Ollama (code is already inside):
 
 ```
-I am new and don't know Go. Explain this code in exactly 5 short bullets, one line each, about what the endpoint does (not about imports or syntax).
+I am new and don't know Go. Explain this code in exactly 5 short bullets, one line each, about what the endpoint does (not about imports or syntax). Together the bullets must name the endpoint and every HTTP status code it returns.
 Start your answer with the line "Here is your explanation:".
 
 package main

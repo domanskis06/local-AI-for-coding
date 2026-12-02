@@ -1,7 +1,7 @@
 ﻿Here is your explanation:
 
-- Small Go REST service for the clinic: one endpoint, `POST /refunds`, port 8080.
-- Not POST -> `405 POST only`.
-- Body must be JSON `{patient, amount}`; invalid JSON -> `400 bad json`.
-- If amount > 100 -> `403 manager approval needed`.
-- Otherwise -> `200` and the clinic pays from its bank account (`clinicIBAN`). The VAT number and gateway key are secrets stored in the code.
+- **/refunds**: Receives a POST request to process a refund.
+- **POST only**: Responds with 405 Method Not Allowed if the request method is not POST.
+- **Bad JSON**: Responds with 400 Bad Request if the JSON payload is malformed.
+- **Manager Approval Needed**: Responds with 403 Forbidden if the refund amount exceeds 100.
+- **Refund Sent**: Sends the refund to the clinic's IBAN.
